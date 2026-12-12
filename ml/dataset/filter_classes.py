@@ -66,10 +66,11 @@ RAW_ALIASES: dict[str, list[str]] = {
     "Tomato___healthy": ["Tomato_healthy"],
     "Tomato___Early_blight": ["Tomato_Early_blight"],
     "Tomato___Late_blight": ["Tomato_Late_blight"],
-    "Pepper__bell___healthy": ["Pepper_bell___healthy", "Pepper___bell___healthy"],
-    "Pepper__bell___Bacterial_spot": ["Pepper_bell___Bacterial_spot", "Pepper___bell___Bacterial_spot"],
+    "Pepper,_bell___healthy": ["Pepper__bell___healthy"],
+    "Pepper,_bell___Bacterial_spot": [
+        "Pepper__bell___Bacterial_spot"
+    ],
 }
-
 IGNORED_NAMES = {".gitkeep", ".DS_Store", "Thumbs.db", "__MACOSX"}
 TMP_SUFFIX = ".part"
 
