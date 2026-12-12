@@ -27,6 +27,8 @@ LOG_DIR = Path("ml/training/logs") / (
 
 # Save the best checkpoint according to validation accuracy.
 CHECKPOINT_PATH = Path("ml/models/baseline_cnn_checkpoint.keras")
+# Save the final baseline model.
+MODEL_PATH = Path("ml/models/baseline_cnn.keras")
 
 
 def main():
@@ -143,6 +145,14 @@ def main():
     print(f"Training history saved to: {HISTORY_PATH}")
     print(f"Best checkpoint saved to: {CHECKPOINT_PATH}")
     print(f"TensorBoard logs saved to: {LOG_DIR}")
+    # Save the final model with the best restored weights.
+    MODEL_PATH.parent.mkdir(
+        parents=True,
+        exist_ok=True,
+    )
+    model.save(MODEL_PATH)
+
+    print(f"Final baseline model saved to: {MODEL_PATH}")
 
     # To view training logs locally, run:
     # tensorboard --logdir ml/training/logs
