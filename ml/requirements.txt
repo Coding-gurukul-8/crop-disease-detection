@@ -4,6 +4,7 @@
 #   Python 3.10-3.12 -> TensorFlow 2.15-2.19 (numpy may resolve below 2)
 #   Python 3.13      -> TensorFlow 2.20+     (numpy 2.x)
 tensorflow>=2.15,<2.23
+tensorboard>=2.15,<2.23
 keras>=2.15,<4
 opencv-python>=4.8,<5
 pillow>=10,<13
