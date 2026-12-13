@@ -1,64 +1,26 @@
-# Baseline CNN: Overfitting and Underfitting Analysis
+# \# Baseline CNN Analysis
 
 # 
 
-# \## Training Curves
+# \## Original Baseline Conclusion and Recommendation
 
 # 
 
-# The baseline CNN was trained for 15 epochs. The training and validation curves show consistent improvement during most of the training process.
+# The original baseline CNN demonstrates strong learning performance with mild late-stage overfitting beginning after approximately epoch 13. Significant underfitting is not observed.
 
 # 
 
-- [Baseline accuracy curves](baseline_accuracy.png)
+# The original model achieved:
 
-- [Baseline loss curves](baseline_loss.png)
+# \- Best training accuracy: 90.78%
 
-# 
+# \- Best validation accuracy: 90.72%
 
-# \## Observed Training Behaviour
+# \- Final validation accuracy: 89.70%
 
-# 
+# \- Best validation loss: 0.316
 
-# The model learned effectively during the first 13 epochs:
-
-# 
-
-# \- Training accuracy increased from 26.21% at epoch 1 to 87.49% at epoch 13.
-
-# \- Validation accuracy reached its best value of 90.72% at epoch 13.
-
-# \- Training loss decreased from 1.875 to 0.331.
-
-# \- Validation loss reached its minimum of 0.316 at epoch 13.
-
-# 
-
-# After epoch 13, mild late-stage overfitting became visible:
-
-# 
-
-# \- Training accuracy increased from 87.49% at epoch 13 to 90.78% at epoch 15.
-
-# \- Training loss decreased from 0.331 to 0.272.
-
-# \- Validation accuracy decreased slightly from 90.72% to 89.70%.
-
-# \- Validation loss increased from 0.316 to 0.365.
-
-# 
-
-# This divergence suggests mild overfitting after approximately epoch 13. However, the validation accuracy remains high and close to training accuracy, so the baseline does not show severe overfitting. There is no evidence of significant underfitting because both training and validation accuracy improved substantially.
-
-# 
-
-# \## Test Set Evaluation
-
-# 
-
-# The Prompt 31 evaluation on the independent test dataset produced:
-
-# 
+# \- Final validation loss: 0.365
 
 # \- Test accuracy: 89.49%
 
@@ -66,21 +28,75 @@
 
 # 
 
-# The final epoch's validation accuracy was 89.70%, giving a difference of approximately 0.21 percentage points from test accuracy. Compared with the best validation accuracy of 90.72% at epoch 13, the difference is approximately 1.23 percentage points.
+# A regularized model variant using Dropout and L2 regularization was evaluated in Prompt 33 to determine whether regularization could reduce late-stage divergence and improve generalization. The original baseline model and its evaluation artifacts remain unchanged.
 
 # 
 
-# These results indicate that validation performance is reasonably representative of test performance, with no large validation-to-test accuracy gap.
+# \## Prompt 33 — Regularized Baseline V2 Comparison
 
 # 
 
-# \## Conclusion and Recommendation
+# The regularized CNN v2 uses L2 kernel regularization (1e-4) in its convolutional and dense layers, together with Dropout (0.4) after the hidden dense layer.
 
 # 
 
-# The baseline CNN demonstrates strong learning performance with mild late-stage overfitting beginning after approximately epoch 13. Significant underfitting is not observed.
+# The v2 model was trained using the same dataset pipeline, augmentation, class weights, optimizer, learning rate, batch size, and early-stopping configuration as the original baseline.
 
 # 
 
-# A regularized model variant using dropout and/or L2 regularization is recommended for Prompt 33. The purpose is to determine whether regularization can reduce the late-stage divergence between training and validation performance and improve generalization. The original baseline model and its evaluation artifacts should remain unchanged.
+# \### Training and Validation Comparison
+
+# 
+
+# | Metric | Original Baseline | Regularized V2 |
+
+# |---|---:|---:|
+
+# | Best training accuracy | 90.78% | 76.25% |
+
+# | Best validation accuracy | 90.72% | 75.16% |
+
+# | Final validation accuracy | 89.70% | 66.18% |
+
+# | Best validation loss | 0.316 | 0.707 |
+
+# | Final validation loss | 0.365 | 1.026 |
+
+# 
+
+# The original model's best training-validation accuracy gap was approximately 0.06 percentage points. V2's corresponding gap was approximately 1.09 percentage points.
+
+# 
+
+# Although V2 had a slightly larger accuracy gap at its best validation epoch, its final validation accuracy decreased by 8.98 percentage points from its best value, while validation loss increased from 0.707 to 1.026. This indicates substantial late-stage deterioration in validation performance.
+
+# 
+
+# \### Held-Out Test Set Comparison
+
+# 
+
+# | Metric | Original Baseline | Regularized V2 |
+
+# |---|---:|---:|
+
+# | Test accuracy | 89.49% | 74.31% |
+
+# | Test loss | 0.289 | 0.683 |
+
+# 
+
+# V2 test accuracy decreased by 15.18 percentage points compared with the original baseline. Test loss also increased from 0.289 to 0.683.
+
+# 
+
+# \### Conclusion
+
+# 
+
+# The regularized V2 model did not improve generalization or overall performance. It did not measurably reduce the overfitting problem in a useful way: despite a relatively small accuracy gap at its best validation epoch, validation performance deteriorated substantially toward the end of training.
+
+# 
+
+# The original baseline CNN remains the stronger model, achieving 89.49% test accuracy compared with 74.31% for V2. Therefore, the original baseline is retained as the better-performing model. The V2 model and its separate evaluation artifacts are preserved for comparison; the original baseline model and results were not overwritten.
 
