@@ -1,0 +1,6 @@
+{
+    "loss": 0.28913187980651855,
+    "accuracy": 0.8948904871940613,
+    "timestamp": "2026-12-13T04:40:52.326590+00:00",
+    "model_file": "ml/models/baseline_cnn.keras"
+}
